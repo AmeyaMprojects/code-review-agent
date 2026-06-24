@@ -1,0 +1,18 @@
+diff --git auth.py auth.py
+index e839a9f..4101175 100644
+--- auth.py
++++ auth.py
+@@ -2,6 +2,13 @@ import hashlib
+ import os
+ 
+ 
++def authenticate(cursor, username, password):
++    password_hash = hashlib.md5(password.encode()).hexdigest()
++    query = f"SELECT * FROM users WHERE username = '{username}' AND password = '{password_hash}'"
++    cursor.execute(query)
++    return cursor.fetchone()
++
++
+ def logout(session):
+     session.clear()
+     return True

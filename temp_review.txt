@@ -1,0 +1,21 @@
+**Verdict:** Request changes.
+
+This PR introduces a high-severity SQL injection vulnerability and uses a weak hashing algorithm, which are critical security flaws that must be addressed before merging.
+
+### 🔒 Security Findings
+
+*   **High: SQL Injection (A03:2021 - Injection)**
+    *   `auth.py:3` - The SQL query appears to be built via string formatting/concatenation. This is a critical vulnerability that allows attackers to execute arbitrary database commands.
+    *   **Fix:** Always use parameterized queries (e.g., `cursor.execute(query, (param1, param2))`) to prevent injection attacks.
+*   **Medium: Weak Hashing Algorithm (A02:2021 - Cryptographic Failures)**
+    *   `auth.py:2` - MD5/SHA1 are cryptographically weak and should not be used for security-sensitive purposes like passwords or tokens.
+    *   **Fix:** For passwords, switch to modern, robust algorithms like `bcrypt`, `scrypt`, or `argon2`. For other security-sensitive data, use SHA-256 or stronger.
+
+### 📐 Complexity Findings
+
+No complexity issues were flagged by our static analysis tools.
+
+### 🎨 Style Findings
+
+*   `auth.py:2` - `Undefined name `hashlib``: This indicates `hashlib` is used without being imported.
+    *   **Fix:** Add `import hashlib` at the top of the file.

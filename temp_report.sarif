@@ -1,0 +1,267 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "code-review-agent",
+          "version": "0.1.0",
+          "informationUri": "https://github.com/yourusername/code-review-agent",
+          "rules": [
+            {
+              "id": "rules.generic-hardcoded-secret",
+              "shortDescription": {
+                "text": "Possible hardcoded credential/secret. Move to environment variables or a secrets manager (e.g. Vault, AWS Secrets Manager)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "Category: security | OWASP: A07:2021 - Identification and Authentication Failures"
+              }
+            },
+            {
+              "id": "rules.generic-debug-mode-enabled",
+              "shortDescription": {
+                "text": "Debug mode appears to be enabled. Disable in production to avoid leaking stack traces, source paths, or secrets in error pages."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "help": {
+                "text": "Category: security | OWASP: A05:2021 - Security Misconfiguration"
+              }
+            },
+            {
+              "id": "rules.python-sql-injection-string-build",
+              "shortDescription": {
+                "text": "SQL query appears to be built via string formatting/concatenation before execution. Use parameterized queries (e.g. cursor.execute(query, params))."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "Category: security | OWASP: A03:2021 - Injection"
+              }
+            },
+            {
+              "id": "rules.python-shell-injection",
+              "shortDescription": {
+                "text": "Shell execution with shell=True or os.system() can allow command injection if any part of the command is influenced by external input."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "Category: security | OWASP: A03:2021 - Injection"
+              }
+            },
+            {
+              "id": "rules.python-insecure-deserialization",
+              "shortDescription": {
+                "text": "Deserializing data with pickle/yaml.load can execute arbitrary code if the data comes from an untrusted source. Prefer json, or yaml.safe_load."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "help": {
+                "text": "Category: security | OWASP: A08:2021 - Software and Data Integrity Failures"
+              }
+            },
+            {
+              "id": "rules.python-weak-hash-for-security",
+              "shortDescription": {
+                "text": "MD5/SHA1 are not safe for security-sensitive use (passwords, tokens, signatures). Use bcrypt/scrypt/argon2 for passwords, SHA-256+ otherwise."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "help": {
+                "text": "Category: security | OWASP: A02:2021 - Cryptographic Failures"
+              }
+            },
+            {
+              "id": "cyclomatic-complexity",
+              "shortDescription": {
+                "text": "Function `classify_transaction` has cyclomatic complexity 12 (threshold: 10). Consider splitting it into smaller functions."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "help": {
+                "text": "Category: complexity"
+              }
+            },
+            {
+              "id": "F401",
+              "shortDescription": {
+                "text": "`subprocess` imported but unused"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "help": {
+                "text": "Category: style"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "rules.generic-hardcoded-secret",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded credential/secret. Move to environment variables or a secrets manager (e.g. Vault, AWS Secrets Manager). (OWASP: A07:2021 - Identification and Authentication Failures)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sample_snippet.py"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "rules.generic-debug-mode-enabled",
+          "level": "warning",
+          "message": {
+            "text": "Debug mode appears to be enabled. Disable in production to avoid leaking stack traces, source paths, or secrets in error pages. (OWASP: A05:2021 - Security Misconfiguration)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sample_snippet.py"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "rules.python-sql-injection-string-build",
+          "level": "error",
+          "message": {
+            "text": "SQL query appears to be built via string formatting/concatenation before execution. Use parameterized queries (e.g. cursor.execute(query, params)). (OWASP: A03:2021 - Injection)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sample_snippet.py"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "rules.python-shell-injection",
+          "level": "error",
+          "message": {
+            "text": "Shell execution with shell=True or os.system() can allow command injection if any part of the command is influenced by external input. (OWASP: A03:2021 - Injection)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sample_snippet.py"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "rules.python-insecure-deserialization",
+          "level": "warning",
+          "message": {
+            "text": "Deserializing data with pickle/yaml.load can execute arbitrary code if the data comes from an untrusted source. Prefer json, or yaml.safe_load. (OWASP: A08:2021 - Software and Data Integrity Failures)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sample_snippet.py"
+                },
+                "region": {
+                  "startLine": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "rules.python-weak-hash-for-security",
+          "level": "warning",
+          "message": {
+            "text": "MD5/SHA1 are not safe for security-sensitive use (passwords, tokens, signatures). Use bcrypt/scrypt/argon2 for passwords, SHA-256+ otherwise. (OWASP: A02:2021 - Cryptographic Failures)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sample_snippet.py"
+                },
+                "region": {
+                  "startLine": 27
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cyclomatic-complexity",
+          "level": "warning",
+          "message": {
+            "text": "Function `classify_transaction` has cyclomatic complexity 12 (threshold: 10). Consider splitting it into smaller functions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sample_snippet.py"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "F401",
+          "level": "note",
+          "message": {
+            "text": "`subprocess` imported but unused"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sample_snippet.py"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

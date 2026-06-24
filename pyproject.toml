@@ -1,0 +1,26 @@
+[project]
+name = "review-agent"
+version = "0.1.0"
+description = "LangGraph-based multi-agent code review tool: security, complexity, and style analysis with an LLM-written summary."
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "MIT" }
+dependencies = [
+    "langgraph>=0.2.0",
+    "langchain-google-genai>=2.0.0",
+    "semgrep>=1.70.0",
+    "lizard>=1.17.10",
+    "ruff>=0.5.0",
+    "unidiff>=0.7.5",
+    "requests>=2.31.0",
+]
+
+[project.scripts]
+review-agent = "review_agent.cli:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
